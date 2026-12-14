@@ -4,6 +4,13 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Existing version tag to publish
+        required: true
+        default: v1.0.0
+        type: string
 
 permissions:
   contents: write
@@ -31,10 +38,11 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag || github.ref_name }}
         run: |
           installer="$(find release -maxdepth 1 -type f -name 'JARVIS-*-Windows-x64.exe' ! -name '*uninstaller*' -print -quit)"
           test -n "$installer"
-          gh release create "$GITHUB_REF_NAME" "$installer" \
+          gh release create "$RELEASE_TAG" "$installer" \
             --repo "$GITHUB_REPOSITORY" \
-            --title "JARVIS $GITHUB_REF_NAME" \
+            --title "JARVIS $RELEASE_TAG" \
             --generate-notes
