@@ -64,4 +64,16 @@ npm run package
 ```
 
 Electron loads the built `dist` files for `npm start` and the Vite development server for `npm run dev`.
-# JARVIS
+
+## Windows release
+
+Tag a version as `vX.Y.Z` and push it to GitHub. The Windows Release workflow builds an x64 NSIS installer on a Windows runner and publishes it as a GitHub Release asset. The installer lets users select an install directory and creates Start Menu and desktop shortcuts.
+
+To package locally on Windows:
+
+```bash
+npm ci
+npm run package:win
+```
+
+The installer is written to `release/`. Windows builds are unsigned; Windows SmartScreen may show a publisher warning.
